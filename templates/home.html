@@ -1,0 +1,240 @@
+
+{% extends 'base.html' %}
+
+{% block title %}
+Home | BC Perio Connect
+{% endblock %}
+
+{% block content %}
+
+<style>
+    .home-page {
+        font-family: Arial, sans-serif;
+        color: #263746;
+    }
+
+    .hero {
+        background: linear-gradient(120deg, #e6f7f7, #f4fbff);
+        padding: 75px 30px;
+        text-align: center;
+        border-radius: 12px;
+        margin-bottom: 45px;
+    }
+
+    .hero h1 {
+        color: #087f8c;
+        font-size: 42px;
+        margin-bottom: 18px;
+    }
+
+    .hero p {
+        font-size: 18px;
+        color: #526575;
+        max-width: 700px;
+        margin: 0 auto 28px;
+        line-height: 1.7;
+    }
+
+    .primary-btn {
+        display: inline-block;
+        background: #07838d;
+        color: white;
+        padding: 13px 27px;
+        border-radius: 6px;
+        text-decoration: none;
+        font-weight: bold;
+    }
+
+    .primary-btn:hover {
+        background: #05636b;
+        color: white;
+    }
+
+    .section-title {
+        text-align: center;
+        color: #087f8c;
+        font-size: 30px;
+        margin-bottom: 12px;
+    }
+
+    .section-description {
+        text-align: center;
+        color: #657786;
+        margin-bottom: 30px;
+    }
+
+    .services {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+        gap: 22px;
+        margin-bottom: 50px;
+    }
+
+    .service-card {
+        background: white;
+        padding: 28px 20px;
+        text-align: center;
+        border-radius: 10px;
+        box-shadow: 0 3px 15px rgba(0,0,0,0.08);
+        border-bottom: 4px solid #07838d;
+    }
+
+    .service-card h3 {
+        color: #087f8c;
+        margin-bottom: 12px;
+    }
+
+    .service-card p {
+        color: #657786;
+        line-height: 1.6;
+    }
+
+    .about-section {
+        background: #f4fbfc;
+        padding: 35px;
+        border-radius: 10px;
+        margin-bottom: 45px;
+        text-align: center;
+    }
+
+    .about-section h2 {
+        color: #087f8c;
+        margin-bottom: 15px;
+    }
+
+    .about-section p {
+        line-height: 1.8;
+        color: #526575;
+        max-width: 850px;
+        margin: auto;
+    }
+
+    .appointment-section {
+        background: #087f8c;
+        color: white;
+        padding: 45px 20px;
+        text-align: center;
+        border-radius: 10px;
+        margin-bottom: 30px;
+    }
+
+    .appointment-section h2 {
+        margin-bottom: 15px;
+    }
+
+    .appointment-section p {
+        margin-bottom: 25px;
+    }
+
+    .appointment-section .primary-btn {
+        background: white;
+        color: #087f8c;
+    }
+
+    @media (max-width: 600px) {
+        .hero h1 {
+            font-size: 30px;
+        }
+
+        .hero {
+            padding: 50px 18px;
+        }
+
+        .about-section {
+            padding: 25px 18px;
+        }
+    }
+</style>
+
+<div class="home-page">
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <h1>Welcome to BC Perio Connect</h1>
+
+        <p>
+            Your trusted dental clinic management portal.
+            Explore quality dental care, periodontal services
+            and dental implant information in one place.
+        </p>
+
+        <a href="#appointment" class="primary-btn">
+            Book an Appointment
+        </a>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services">
+        <h2 class="section-title">Our Dental Services</h2>
+
+        <p class="section-description">
+            Explore the dental care services available through our clinic.
+        </p>
+
+        <div class="services">
+
+            <div class="service-card">
+                <h3>Dental Treatments</h3>
+                <p>
+                    Information about dental care and treatment
+                    options for maintaining oral health.
+                </p>
+            </div>
+
+            <div class="service-card">
+                <h3>Periodontal Services</h3>
+                <p>
+                    Learn about gum health, periodontal care
+                    and related dental services.
+                </p>
+            </div>
+
+            <div class="service-card">
+                <h3>Dental Implants</h3>
+                <p>
+                    Explore dental implant information and
+                    available treatment options.
+                </p>
+            </div>
+
+            <div class="service-card">
+                <h3>Online Appointments</h3>
+                <p>
+                    Use the appointment section to request
+                    a dental clinic appointment.
+                </p>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="about-section">
+        <h2>About BC Perio Connect</h2>
+
+        <p>
+            BC Perio Connect is a dental clinic and patient
+            management portal designed to make communication
+            between patients, dentists and clinic staff easier.
+            Patients can explore dental services and request
+            appointments through the portal.
+        </p>
+    </section>
+
+    <!-- Appointment Section -->
+    <section class="appointment-section" id="appointment">
+        <h2>Need a Dental Appointment?</h2>
+
+        <p>
+            Take the next step towards better dental care.
+            Request an appointment through our clinic portal.
+        </p>
+
+        <a href="#" class="primary-btn">
+            Get Started
+        </a>
+    </section>
+
+</div>
+
+{% endblock %}

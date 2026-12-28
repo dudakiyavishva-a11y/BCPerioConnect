@@ -1,0 +1,61 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    {% load static %}
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>{% block title %}BC Perio Connect{% endblock %}</title>
+
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+
+<body>
+
+    <!-- Header Section -->
+    <header class="site-header">
+        <div class="header-content">
+            <h1>BC Perio Connect</h1>
+            <p>Dental Clinic and Patient Management System</p>
+        </div>
+    </header>
+
+   
+<!-- Navigation Bar -->
+<nav class="navbar">
+    <div class="nav-container">
+
+        <div class="nav-links">
+            <a href="/">Home</a>
+            <a href="/#services">Treatments</a>
+            <a href="/#appointment">Appointments</a>
+            <a href="#">Contact</a>
+        </div>
+
+    </div>
+</nav>
+
+
+    <!-- Main Content -->
+    <main class="main-content">
+        {% block content %}
+        {% endblock %}
+    </main>
+
+    <!-- Footer Section -->
+    <footer class="site-footer">
+        <h3>BC Perio Connect</h3>
+
+        <p>
+            Your trusted dental clinic and patient management portal.
+        </p>
+
+        <p>
+            © 2026 BC Perio Connect. All Rights Reserved.
+        </p>
+    </footer>
+
+</body>
+</html>
