@@ -2,60 +2,97 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    {% load static %}
-
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}BCPerioConnect{% endblock %}</title>
 
-    <title>{% block title %}BC Perio Connect{% endblock %}</title>
+    <style>
+        * {
+            box-sizing: border-box;
+        }
 
-    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f4f9fc;
+            color: #333;
+        }
+
+        header {
+            background: #087e8b;
+            color: white;
+            padding: 20px;
+            text-align: center;
+        }
+
+        nav {
+            background: #064e59;
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 8px;
+            padding: 12px;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            padding: 10px;
+        }
+
+        nav a:hover {
+            background: #087e8b;
+            border-radius: 5px;
+        }
+
+        main {
+            max-width: 1100px;
+            margin: auto;
+            padding: 30px 20px;
+            min-height: 60vh;
+        }
+
+        footer {
+            background: #064e59;
+            color: white;
+            text-align: center;
+            padding: 20px;
+        }
+
+        @media (max-width: 600px) {
+            nav {
+                flex-direction: column;
+                align-items: center;
+            }
+        }
+    </style>
 </head>
 
 <body>
 
-    <!-- Header Section -->
-    <header class="site-header">
-        <div class="header-content">
-            <h1>BC Perio Connect</h1>
-            <p>Dental Clinic and Patient Management System</p>
-        </div>
-    </header>
+<header>
+    <h1>BCPerioConnect</h1>
+    <p>Periodontal and Dental Care</p>
+</header>
 
-   
-<!-- Navigation Bar -->
-<nav class="navbar">
-    <div class="nav-container">
-
-        <div class="nav-links">
-            <a href="/">Home</a>
-            <a href="/#services">Treatments</a>
-            <a href="/#appointment">Appointments</a>
-            <a href="#">Contact</a>
-        </div>
-
-    </div>
+<nav>
+    <a href="{% url 'home' %}">Home</a>
+    <a href="{% url 'about' %}">About Clinic</a>
+    <a href="{% url 'periodontal_services' %}">Periodontal Services</a>
+    <a href="{% url 'dental_implants' %}">Dental Implants</a>
+    <a href="{% url 'treatment_information' %}">Treatment Information</a>
+    <a href="{% url 'contact' %}">Contact</a>
+    <a href="{% url 'patient_information' %}">Patient Information</a>
 </nav>
 
+<main>
+    {% block content %}
+    {% endblock %}
+</main>
 
-    <!-- Main Content -->
-    <main class="main-content">
-        {% block content %}
-        {% endblock %}
-    </main>
-
-    <!-- Footer Section -->
-    <footer class="site-footer">
-        <h3>BC Perio Connect</h3>
-
-        <p>
-            Your trusted dental clinic and patient management portal.
-        </p>
-
-        <p>
-            © 2026 BC Perio Connect. All Rights Reserved.
-        </p>
-    </footer>
+<footer>
+    <p>© 2026 BCPerioConnect. All rights reserved.</p>
+</footer>
 
 </body>
 </html>
