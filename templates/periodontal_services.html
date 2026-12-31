@@ -1,9 +1,253 @@
-
 {% extends 'base.html' %}
 
-{% block title %}Periodontal Services{% endblock %}
+{% block title %}Periodontal Services | BC Perio Connect{% endblock %}
 
 {% block content %}
-<h2>Periodontal Services</h2>
-<p>Learn about gum health and periodontal care.</p>
+
+<style>
+    .perio-container {
+        width: 90%;
+        max-width: 1150px;
+        margin: auto;
+        padding: 40px 0;
+    }
+
+    .perio-hero {
+        text-align: center;
+        background: #e5f5f6;
+        padding: 45px 25px;
+        border-radius: 12px;
+        margin-bottom: 35px;
+    }
+
+    .perio-hero h1 {
+        color: #087e8b;
+        font-size: 34px;
+        margin-bottom: 15px;
+    }
+
+    .perio-hero p {
+        color: #555;
+        font-size: 17px;
+        line-height: 1.7;
+        max-width: 750px;
+        margin: auto;
+    }
+
+    .perio-section {
+        margin-bottom: 40px;
+    }
+
+    .perio-section h2 {
+        color: #087e8b;
+        margin-bottom: 15px;
+    }
+
+    .perio-section p {
+        color: #555;
+        line-height: 1.8;
+    }
+
+    .perio-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 22px;
+        margin-top: 25px;
+    }
+
+    .perio-card {
+        background: white;
+        padding: 25px;
+        border-radius: 10px;
+        box-shadow: 0 3px 14px rgba(0,0,0,0.08);
+        border-bottom: 4px solid #087e8b;
+    }
+
+    .perio-card h3 {
+        color: #087e8b;
+        margin-bottom: 12px;
+    }
+
+    .perio-card p {
+        color: #666;
+        line-height: 1.7;
+        font-size: 15px;
+    }
+
+    .perio-list {
+        line-height: 2;
+        color: #555;
+        padding-left: 25px;
+    }
+
+    .perio-cta {
+        text-align: center;
+        background: #e5f5f6;
+        padding: 35px 20px;
+        border-radius: 12px;
+        margin-top: 35px;
+    }
+
+    .perio-cta h2 {
+        color: #087e8b;
+    }
+
+    .perio-btn {
+        display: inline-block;
+        background: #087e8b;
+        color: white;
+        padding: 12px 25px;
+        border-radius: 6px;
+        text-decoration: none;
+        margin-top: 15px;
+        font-weight: bold;
+    }
+
+    .perio-btn:hover {
+        background: #065e68;
+    }
+
+    @media (max-width: 800px) {
+        .perio-grid {
+            grid-template-columns: repeat(2, 1fr);
+        }
+    }
+
+    @media (max-width: 550px) {
+        .perio-grid {
+            grid-template-columns: 1fr;
+        }
+
+        .perio-hero h1 {
+            font-size: 27px;
+        }
+    }
+</style>
+
+<div class="perio-container">
+
+    <!-- Hero Section -->
+    <section class="perio-hero">
+        <h1>Periodontal Services</h1>
+        <p>
+            Healthy gums are an important part of a healthy smile.
+            Explore information about gum health, periodontal conditions
+            and available dental care services.
+        </p>
+    </section>
+
+    <!-- Introduction -->
+    <section class="perio-section">
+        <h2>What Is Periodontal Care?</h2>
+        <p>
+            Periodontal care focuses on the health of the gums and
+            supporting structures around the teeth. It helps identify,
+            prevent and manage gum-related problems.
+        </p>
+    </section>
+
+    <!-- Services -->
+    <section class="perio-section">
+        <h2>Our Periodontal Care Services</h2>
+
+        <div class="perio-grid">
+
+            <div class="perio-card">
+                <h3>Gum Health Checkup</h3>
+                <p>
+                    Dental examination to assess gum health and identify
+                    possible signs of gum disease.
+                </p>
+            </div>
+
+            <div class="perio-card">
+                <h3>Scaling and Cleaning</h3>
+                <p>
+                    Professional cleaning to remove plaque and tartar
+                    from teeth and around the gum line.
+                </p>
+            </div>
+
+            <div class="perio-card">
+                <h3>Gum Disease Care</h3>
+                <p>
+                    Assessment and management of gum conditions based
+                    on the patient's dental needs.
+                </p>
+            </div>
+
+            <div class="perio-card">
+                <h3>Deep Cleaning</h3>
+                <p>
+                    Deep cleaning procedures may be recommended when
+                    plaque and tartar collect below the gum line.
+                </p>
+            </div>
+
+            <div class="perio-card">
+                <h3>Gum Maintenance</h3>
+                <p>
+                    Regular follow-up visits and professional care
+                    to help maintain gum health.
+                </p>
+            </div>
+
+            <div class="perio-card">
+                <h3>Oral Hygiene Guidance</h3>
+                <p>
+                    Guidance about brushing, flossing and daily
+                    habits that support healthy gums.
+                </p>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Symptoms -->
+    <section class="perio-section">
+        <h2>Common Signs of Gum Problems</h2>
+
+        <ul class="perio-list">
+            <li>Bleeding gums while brushing or flossing.</li>
+            <li>Red, swollen or tender gums.</li>
+            <li>Persistent bad breath.</li>
+            <li>Gums pulling away from the teeth.</li>
+            <li>Loose teeth or changes in how teeth fit together.</li>
+        </ul>
+
+        <p>
+            If you notice these symptoms, arrange a dental examination
+            for proper assessment.
+        </p>
+    </section>
+
+    <!-- Prevention -->
+    <section class="perio-section">
+        <h2>Tips for Healthy Gums</h2>
+
+        <ul class="perio-list">
+            <li>Brush your teeth twice daily.</li>
+            <li>Clean between your teeth regularly.</li>
+            <li>Maintain a balanced and healthy diet.</li>
+            <li>Avoid tobacco products.</li>
+            <li>Visit your dentist for regular checkups.</li>
+        </ul>
+    </section>
+
+    <!-- Appointment -->
+    <section class="perio-cta">
+        <h2>Take Care of Your Gum Health</h2>
+
+        <p>
+            Contact our clinic to learn more about periodontal care
+            and appointment assistance.
+        </p>
+
+        <a href="{% url 'contact' %}" class="perio-btn">
+            Contact Our Clinic
+        </a>
+    </section>
+
+</div>
+
 {% endblock %}

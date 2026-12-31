@@ -1,9 +1,159 @@
-
 {% extends 'base.html' %}
 
-{% block title %}Patient Information{% endblock %}
+{% block title %}Patient Information | BC Perio Connect{% endblock %}
 
 {% block content %}
-<h2>Patient Information</h2>
-<p>Information for new and existing patients.</p>
+
+<style>
+.patient-container {
+    width: 90%;
+    max-width: 1100px;
+    margin: auto;
+    padding: 40px 0;
+}
+.patient-hero {
+    background: #e5f5f6;
+    text-align: center;
+    padding: 45px 25px;
+    border-radius: 12px;
+}
+.patient-hero h1, .patient-section h2 {
+    color: #087e8b;
+}
+.patient-hero p, .patient-section p {
+    color: #555;
+    line-height: 1.8;
+}
+.patient-grid {
+    display: grid;
+    grid-template-columns: repeat(3,1fr);
+    gap: 22px;
+    margin-top: 25px;
+}
+.patient-card {
+    background: white;
+    padding: 25px;
+    border-radius: 10px;
+    box-shadow: 0 3px 14px rgba(0,0,0,.08);
+    border-bottom: 4px solid #087e8b;
+}
+.patient-card h3 {
+    color: #087e8b;
+}
+.patient-card p {
+    color: #555;
+    line-height: 1.7;
+}
+.patient-section {
+    margin-top: 40px;
+}
+.patient-list {
+    color: #555;
+    line-height: 2;
+}
+.patient-cta {
+    background: #e5f5f6;
+    text-align: center;
+    padding: 35px;
+    border-radius: 12px;
+    margin-top: 40px;
+}
+.patient-btn {
+    display: inline-block;
+    background: #087e8b;
+    color: white;
+    padding: 12px 25px;
+    border-radius: 6px;
+    text-decoration: none;
+    margin-top: 15px;
+}
+@media(max-width:800px) {
+    .patient-grid { grid-template-columns: repeat(2,1fr); }
+}
+@media(max-width:550px) {
+    .patient-grid { grid-template-columns: 1fr; }
+}
+</style>
+
+<div class="patient-container">
+
+    <section class="patient-hero">
+        <h1>Patient Information</h1>
+        <p>
+            Helpful information for new and existing patients
+            visiting BC Perio Connect.
+        </p>
+    </section>
+
+    <section class="patient-section">
+        <h2>Welcome to Our Clinic</h2>
+        <p>
+            We aim to make your dental care experience simple
+            and convenient. Patients can explore treatment
+            information and contact the clinic for assistance.
+        </p>
+    </section>
+
+    <section class="patient-section">
+        <h2>Information for Patients</h2>
+
+        <div class="patient-grid">
+
+            <div class="patient-card">
+                <h3>New Patients</h3>
+                <p>
+                    Prepare your basic personal and medical
+                    information before your first visit.
+                </p>
+            </div>
+
+            <div class="patient-card">
+                <h3>Existing Patients</h3>
+                <p>
+                    Keep your contact information and medical
+                    details updated with the clinic.
+                </p>
+            </div>
+
+            <div class="patient-card">
+                <h3>Appointments</h3>
+                <p>
+                    Contact the clinic for appointment requests
+                    and related information.
+                </p>
+            </div>
+
+        </div>
+    </section>
+
+    <section class="patient-section">
+        <h2>Before Visiting the Clinic</h2>
+
+        <ul class="patient-list">
+            <li>Prepare your relevant medical history.</li>
+            <li>Bring previous dental reports if available.</li>
+            <li>Inform the dentist about current medications.</li>
+            <li>Arrive on time for your appointment.</li>
+            <li>Discuss your dental concerns with the dentist.</li>
+        </ul>
+    </section>
+
+    <section class="patient-section">
+        <h2>Patient Privacy</h2>
+        <p>
+            Personal and medical information should be handled
+            carefully and accessed only by authorized persons.
+        </p>
+    </section>
+
+    <section class="patient-cta">
+        <h2>Need Patient Assistance?</h2>
+        <p>Contact our clinic for more information.</p>
+        <a href="{% url 'contact' %}" class="patient-btn">
+            Contact Us
+        </a>
+    </section>
+
+</div>
+
 {% endblock %}

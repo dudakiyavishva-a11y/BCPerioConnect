@@ -1,238 +1,351 @@
-
 {% extends 'base.html' %}
+{% load static %}
 
-{% block title %}
-Home | BC Perio Connect
-{% endblock %}
+{% block title %}Home | BC Perio Connect{% endblock %}
 
 {% block content %}
 
 <style>
-    .home-page {
-        font-family: Arial, sans-serif;
-        color: #263746;
+    * {
+        box-sizing: border-box;
     }
 
+    .home-container {
+        width: 90%;
+        max-width: 1200px;
+        margin: auto;
+    }
+
+    /* Hero Section */
     .hero {
-        background: linear-gradient(120deg, #e6f7f7, #f4fbff);
-        padding: 75px 30px;
-        text-align: center;
-        border-radius: 12px;
-        margin-bottom: 45px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 40px;
+        padding: 55px 0;
     }
 
-    .hero h1 {
-        color: #087f8c;
+    .hero-content {
+        flex: 1;
+    }
+
+    .hero-content h1 {
         font-size: 42px;
+        color: #087e8b;
         margin-bottom: 18px;
     }
 
-    .hero p {
-        font-size: 18px;
-        color: #526575;
-        max-width: 700px;
-        margin: 0 auto 28px;
-        line-height: 1.7;
+    .hero-content p {
+        font-size: 17px;
+        color: #555;
+        line-height: 1.8;
+        margin-bottom: 25px;
     }
 
-    .primary-btn {
+    .hero-image {
+        flex: 1;
+    }
+
+    .hero-image img {
+        width: 100%;
+        height: 350px;
+        object-fit: cover;
+        border-radius: 15px;
+        box-shadow: 0 5px 20px rgba(0,0,0,0.12);
+    }
+
+    .btn-primary,
+    .btn-secondary {
         display: inline-block;
-        background: #07838d;
-        color: white;
-        padding: 13px 27px;
+        padding: 12px 24px;
+        margin: 5px;
         border-radius: 6px;
         text-decoration: none;
         font-weight: bold;
     }
 
-    .primary-btn:hover {
-        background: #05636b;
+    .btn-primary {
+        background: #087e8b;
         color: white;
     }
 
-    .section-title {
-        text-align: center;
-        color: #087f8c;
-        font-size: 30px;
-        margin-bottom: 12px;
+    .btn-secondary {
+        background: white;
+        color: #087e8b;
+        border: 2px solid #087e8b;
     }
 
-    .section-description {
+    .btn-primary:hover {
+        background: #065e68;
+    }
+
+    .btn-secondary:hover {
+        background: #eaf7f8;
+    }
+
+    /* Common Section */
+    .section-title {
         text-align: center;
-        color: #657786;
+        color: #087e8b;
+        font-size: 30px;
+        margin-bottom: 10px;
+    }
+
+    .section-subtitle {
+        text-align: center;
+        color: #666;
         margin-bottom: 30px;
+    }
+
+    /* Services */
+    .services-section {
+        padding: 35px 0;
     }
 
     .services {
         display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+        grid-template-columns: repeat(4, minmax(0, 1fr));
         gap: 22px;
-        margin-bottom: 50px;
+        align-items: stretch;
+    }
+
+    .service-link {
+        display: flex;
+        text-decoration: none;
+        color: inherit;
+        min-width: 0;
     }
 
     .service-card {
-        background: white;
+        width: 100%;
+        min-height: 260px;
         padding: 28px 20px;
+        background: white;
         text-align: center;
-        border-radius: 10px;
+        border-radius: 12px;
         box-shadow: 0 3px 15px rgba(0,0,0,0.08);
-        border-bottom: 4px solid #07838d;
+        border-bottom: 4px solid #087e8b;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        transition: 0.3s;
+    }
+
+    .service-card:hover {
+        transform: translateY(-6px);
+        box-shadow: 0 7px 20px rgba(0,0,0,0.13);
+    }
+
+    .service-icon {
+        font-size: 38px;
+        margin-bottom: 15px;
     }
 
     .service-card h3 {
-        color: #087f8c;
-        margin-bottom: 12px;
+        color: #087e8b;
+        font-size: 19px;
+        margin: 0 0 12px;
+        min-height: 48px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
     }
 
     .service-card p {
-        color: #657786;
+        color: #666;
         line-height: 1.6;
+        font-size: 14px;
+        flex-grow: 1;
     }
 
+    .service-card span {
+        color: #087e8b;
+        font-weight: bold;
+        margin-top: 15px;
+    }
+
+    /* About Section */
     .about-section {
-        background: #f4fbfc;
-        padding: 35px;
-        border-radius: 10px;
-        margin-bottom: 45px;
+        background: #eaf7f8;
+        padding: 40px;
+        border-radius: 12px;
+        margin: 55px 0;
         text-align: center;
-    }
-
-    .about-section h2 {
-        color: #087f8c;
-        margin-bottom: 15px;
     }
 
     .about-section p {
-        line-height: 1.8;
-        color: #526575;
         max-width: 850px;
-        margin: auto;
+        margin: 15px auto;
+        line-height: 1.8;
+        color: #555;
     }
 
+    /* Appointment Section */
     .appointment-section {
-        background: #087f8c;
-        color: white;
-        padding: 45px 20px;
         text-align: center;
-        border-radius: 10px;
-        margin-bottom: 30px;
+        padding: 35px 15px 55px;
     }
 
-    .appointment-section h2 {
-        margin-bottom: 15px;
-    }
+    /* Responsive Design */
+    @media (max-width: 900px) {
+        .services {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
 
-    .appointment-section p {
-        margin-bottom: 25px;
-    }
-
-    .appointment-section .primary-btn {
-        background: white;
-        color: #087f8c;
+        .hero-content h1 {
+            font-size: 34px;
+        }
     }
 
     @media (max-width: 600px) {
-        .hero h1 {
-            font-size: 30px;
+        .hero {
+            flex-direction: column;
+            padding: 30px 0;
         }
 
-        .hero {
-            padding: 50px 18px;
+        .hero-image img {
+            height: 250px;
+        }
+
+        .services {
+            grid-template-columns: 1fr;
+        }
+
+        .hero-content h1 {
+            font-size: 29px;
         }
 
         .about-section {
-            padding: 25px 18px;
+            padding: 25px 15px;
         }
     }
 </style>
 
-<div class="home-page">
+<div class="home-container">
 
     <!-- Hero Section -->
     <section class="hero">
-        <h1>Welcome to BC Perio Connect</h1>
 
-        <p>
-            Your trusted dental clinic management portal.
-            Explore quality dental care, periodontal services
-            and dental implant information in one place.
-        </p>
+        <div class="hero-content">
+            <h1>Welcome to BC Perio Connect</h1>
 
-        <a href="#appointment" class="primary-btn">
-            Book an Appointment
-        </a>
+            <p>
+                Your trusted destination for dental care and periodontal
+                health. We are committed to helping patients maintain
+                healthy gums, strong teeth and beautiful smiles.
+            </p>
+
+            <a href="{% url 'patient_information' %}" class="btn-primary">
+                Patient Information
+            </a>
+
+            <a href="{% url 'contact' %}" class="btn-secondary">
+                Book Appointment
+            </a>
+        </div>
+
+        <div class="hero-image">
+            <img src="{% static 'images/dental-clinic.jpg.jpeg' %}"
+                 alt="Dental Clinic">
+        </div>
+
     </section>
 
     <!-- Services Section -->
-    <section id="services">
-        <h2 class="section-title">Our Dental Services</h2>
+    <section class="services-section">
 
-        <p class="section-description">
-            Explore the dental care services available through our clinic.
+        <h2 class="section-title">Our Services</h2>
+
+        <p class="section-subtitle">
+            Explore our dental care and patient services.
         </p>
 
         <div class="services">
 
-            <div class="service-card">
-                <h3>Dental Treatments</h3>
-                <p>
-                    Information about dental care and treatment
-                    options for maintaining oral health.
-                </p>
-            </div>
+            <a href="{% url 'treatment_information' %}" class="service-link">
+                <div class="service-card">
+                    <div class="service-icon">🦷</div>
+                    <h3>Dental Treatments</h3>
+                    <p>
+                        Learn about dental treatments and available
+                        care options for maintaining oral health.
+                    </p>
+                    <span>Learn More →</span>
+                </div>
+            </a>
 
-            <div class="service-card">
-                <h3>Periodontal Services</h3>
-                <p>
-                    Learn about gum health, periodontal care
-                    and related dental services.
-                </p>
-            </div>
+            <a href="{% url 'periodontal_services' %}" class="service-link">
+                <div class="service-card">
+                    <div class="service-icon">😁</div>
+                    <h3>Periodontal Services</h3>
+                    <p>
+                        Explore gum care services and information
+                        about periodontal health.
+                    </p>
+                    <span>Learn More →</span>
+                </div>
+            </a>
 
-            <div class="service-card">
-                <h3>Dental Implants</h3>
-                <p>
-                    Explore dental implant information and
-                    available treatment options.
-                </p>
-            </div>
+            <a href="{% url 'dental_implants' %}" class="service-link">
+                <div class="service-card">
+                    <div class="service-icon">✨</div>
+                    <h3>Dental Implants</h3>
+                    <p>
+                        Discover dental implant information and
+                        treatment options.
+                    </p>
+                    <span>Learn More →</span>
+                </div>
+            </a>
 
-            <div class="service-card">
-                <h3>Online Appointments</h3>
-                <p>
-                    Use the appointment section to request
-                    a dental clinic appointment.
-                </p>
-            </div>
+            <a href="{% url 'contact' %}" class="service-link">
+                <div class="service-card">
+                    <div class="service-icon">📅</div>
+                    <h3>Online Appointments</h3>
+                    <p>
+                        Contact our clinic to ask about appointments
+                        and patient assistance.
+                    </p>
+                    <span>Book Now →</span>
+                </div>
+            </a>
 
         </div>
+
     </section>
 
     <!-- About Section -->
     <section class="about-section">
-        <h2>About BC Perio Connect</h2>
+
+        <h2 class="section-title">About Our Clinic</h2>
 
         <p>
-            BC Perio Connect is a dental clinic and patient
-            management portal designed to make communication
-            between patients, dentists and clinic staff easier.
-            Patients can explore dental services and request
-            appointments through the portal.
+            BC Perio Connect is a dental clinic and patient management
+            platform designed to make dental care information and
+            patient services easier to access.
         </p>
+
+        <p>
+            Our goal is to provide a convenient experience for patients
+            to explore treatments, understand dental care and connect
+            with the clinic.
+        </p>
+
     </section>
 
     <!-- Appointment Section -->
-    <section class="appointment-section" id="appointment">
-        <h2>Need a Dental Appointment?</h2>
+    <section class="appointment-section">
 
-        <p>
-            Take the next step towards better dental care.
-            Request an appointment through our clinic portal.
+        <h2 class="section-title">Need Dental Care?</h2>
+
+        <p class="section-subtitle">
+            Get in touch with us for more information and appointment assistance.
         </p>
 
-        <a href="#" class="primary-btn">
-            Get Started
+        <a href="{% url 'contact' %}" class="btn-primary">
+            Contact Us
         </a>
+
     </section>
 
 </div>

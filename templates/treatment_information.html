@@ -1,9 +1,165 @@
-
 {% extends 'base.html' %}
 
-{% block title %}Treatment Information{% endblock %}
+{% block title %}Treatment Information | BC Perio Connect{% endblock %}
 
 {% block content %}
-<h2>Treatment Information</h2>
-<p>Find general information about dental treatments.</p>
+
+<style>
+.treatment-container {
+    width: 90%;
+    max-width: 1100px;
+    margin: auto;
+    padding: 40px 0;
+}
+.treatment-hero {
+    background: #e5f5f6;
+    padding: 45px 25px;
+    text-align: center;
+    border-radius: 12px;
+}
+.treatment-hero h1, .treatment-section h2 {
+    color: #087e8b;
+}
+.treatment-hero p, .treatment-section p {
+    color: #555;
+    line-height: 1.8;
+}
+.treatment-grid {
+    display: grid;
+    grid-template-columns: repeat(3,1fr);
+    gap: 22px;
+    margin-top: 25px;
+}
+.treatment-card {
+    background: white;
+    padding: 25px;
+    border-radius: 10px;
+    box-shadow: 0 3px 14px rgba(0,0,0,.08);
+    border-bottom: 4px solid #087e8b;
+}
+.treatment-card h3 {
+    color: #087e8b;
+}
+.treatment-card p {
+    color: #555;
+    line-height: 1.7;
+}
+.treatment-section {
+    margin-top: 40px;
+}
+.treatment-cta {
+    background: #e5f5f6;
+    text-align: center;
+    padding: 35px;
+    margin-top: 40px;
+    border-radius: 12px;
+}
+.treatment-btn {
+    display: inline-block;
+    background: #087e8b;
+    color: white;
+    text-decoration: none;
+    padding: 12px 25px;
+    border-radius: 6px;
+    margin-top: 15px;
+}
+@media(max-width:800px) {
+    .treatment-grid { grid-template-columns: repeat(2,1fr); }
+}
+@media(max-width:550px) {
+    .treatment-grid { grid-template-columns: 1fr; }
+}
+</style>
+
+<div class="treatment-container">
+
+    <section class="treatment-hero">
+        <h1>Dental Treatment Information</h1>
+        <p>
+            Understand common dental treatments and learn how
+            professional dental care supports oral health.
+        </p>
+    </section>
+
+    <section class="treatment-section">
+        <h2>Available Dental Treatments</h2>
+
+        <div class="treatment-grid">
+
+            <div class="treatment-card">
+                <h3>Dental Checkup</h3>
+                <p>
+                    Routine examination to assess teeth, gums
+                    and overall oral health.
+                </p>
+            </div>
+
+            <div class="treatment-card">
+                <h3>Teeth Cleaning</h3>
+                <p>
+                    Professional cleaning to remove plaque
+                    and tartar deposits.
+                </p>
+            </div>
+
+            <div class="treatment-card">
+                <h3>Dental Fillings</h3>
+                <p>
+                    Treatment used to restore teeth affected
+                    by cavities or decay.
+                </p>
+            </div>
+
+            <div class="treatment-card">
+                <h3>Root Canal Treatment</h3>
+                <p>
+                    A procedure used to treat infection or
+                    damage inside a tooth.
+                </p>
+            </div>
+
+            <div class="treatment-card">
+                <h3>Dental Implants</h3>
+                <p>
+                    A treatment option for replacing missing teeth.
+                </p>
+            </div>
+
+            <div class="treatment-card">
+                <h3>Gum Treatment</h3>
+                <p>
+                    Care and treatment for gum-related conditions.
+                </p>
+            </div>
+
+        </div>
+    </section>
+
+    <section class="treatment-section">
+        <h2>Why Are Regular Dental Checkups Important?</h2>
+        <p>
+            Regular dental visits help identify oral health problems
+            early and allow the dentist to recommend suitable care.
+        </p>
+    </section>
+
+    <section class="treatment-section">
+        <h2>Before Your Treatment</h2>
+        <p>
+            Share your medical history, current medications and
+            dental concerns with your dentist. Follow the instructions
+            provided by your dental care professional.
+        </p>
+    </section>
+
+    <section class="treatment-cta">
+        <h2>Need Treatment Information?</h2>
+        <p>Contact our clinic for assistance.</p>
+        <a href="{% url 'contact' %}" class="treatment-btn">
+            Contact Us
+        </a>
+    </section>
+
+</div>
+
 {% endblock %}

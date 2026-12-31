@@ -1,9 +1,144 @@
-
 {% extends 'base.html' %}
 
-{% block title %}Dental Implants{% endblock %}
+{% block title %}Dental Implants | BC Perio Connect{% endblock %}
 
 {% block content %}
-<h2>Dental Implants</h2>
-<p>Learn about dental implant treatment and care.</p>
+
+<style>
+.implant-container {
+    width: 90%;
+    max-width: 1100px;
+    margin: auto;
+    padding: 40px 0;
+}
+.implant-hero {
+    background: #e5f5f6;
+    padding: 45px 25px;
+    text-align: center;
+    border-radius: 12px;
+}
+.implant-hero h1, .implant-section h2 {
+    color: #087e8b;
+}
+.implant-hero p, .implant-section p {
+    color: #555;
+    line-height: 1.8;
+}
+.implant-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+    margin-top: 25px;
+}
+.implant-card {
+    background: white;
+    padding: 25px;
+    border-radius: 10px;
+    box-shadow: 0 3px 14px rgba(0,0,0,.08);
+    border-bottom: 4px solid #087e8b;
+}
+.implant-card h3 {
+    color: #087e8b;
+}
+.implant-section {
+    margin-top: 40px;
+}
+.implant-list {
+    color: #555;
+    line-height: 2;
+}
+.implant-cta {
+    text-align: center;
+    background: #e5f5f6;
+    padding: 35px;
+    margin-top: 40px;
+    border-radius: 12px;
+}
+.implant-btn {
+    display: inline-block;
+    background: #087e8b;
+    color: white;
+    padding: 12px 25px;
+    border-radius: 6px;
+    text-decoration: none;
+    margin-top: 15px;
+}
+@media(max-width:800px) {
+    .implant-grid { grid-template-columns: repeat(2,1fr); }
+}
+@media(max-width:550px) {
+    .implant-grid { grid-template-columns: 1fr; }
+}
+</style>
+
+<div class="implant-container">
+
+    <section class="implant-hero">
+        <h1>Dental Implants</h1>
+        <p>
+            Learn about dental implants, their benefits and the
+            treatment process for replacing missing teeth.
+        </p>
+    </section>
+
+    <section class="implant-section">
+        <h2>What Are Dental Implants?</h2>
+        <p>
+            Dental implants are artificial tooth roots placed in the
+            jawbone to support replacement teeth. They may be used
+            to replace one or more missing teeth.
+        </p>
+    </section>
+
+    <section class="implant-section">
+        <h2>Benefits of Dental Implants</h2>
+
+        <div class="implant-grid">
+            <div class="implant-card">
+                <h3>Natural Appearance</h3>
+                <p>Replacement teeth are designed to look natural.</p>
+            </div>
+
+            <div class="implant-card">
+                <h3>Improved Chewing</h3>
+                <p>Implants can help restore chewing function.</p>
+            </div>
+
+            <div class="implant-card">
+                <h3>Tooth Replacement</h3>
+                <p>They provide an option for replacing missing teeth.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="implant-section">
+        <h2>Dental Implant Treatment Process</h2>
+        <ol class="implant-list">
+            <li>Initial dental consultation and examination.</li>
+            <li>Assessment and treatment planning.</li>
+            <li>Implant placement when suitable.</li>
+            <li>Healing and follow-up appointments.</li>
+            <li>Placement of the replacement tooth.</li>
+        </ol>
+    </section>
+
+    <section class="implant-section">
+        <h2>Are Dental Implants Suitable for Everyone?</h2>
+        <p>
+            Suitability depends on oral health, gum condition,
+            jawbone health and general medical factors. A dentist
+            must assess each patient before recommending treatment.
+        </p>
+    </section>
+
+    <section class="implant-cta">
+        <h2>Want to Know More?</h2>
+        <p>Contact our clinic for dental implant information.</p>
+        <a href="{% url 'contact' %}" class="implant-btn">
+            Contact Our Clinic
+        </a>
+    </section>
+
+</div>
+
 {% endblock %}
