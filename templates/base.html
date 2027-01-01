@@ -29,6 +29,7 @@
             background: #064e59;
             display: flex;
             justify-content: center;
+            align-items: center;
             flex-wrap: wrap;
             gap: 8px;
             padding: 12px;
@@ -41,6 +42,26 @@
         }
 
         nav a:hover {
+            background: #087e8b;
+            border-radius: 5px;
+        }
+
+        .logout-form {
+            margin: 0;
+            display: inline;
+        }
+
+        .logout-btn {
+            background: transparent;
+            color: white;
+            border: none;
+            padding: 10px;
+            font-size: 16px;
+            cursor: pointer;
+            font-family: Arial, sans-serif;
+        }
+
+        .logout-btn:hover {
             background: #087e8b;
             border-radius: 5px;
         }
@@ -83,7 +104,18 @@
     <a href="{% url 'treatment_information' %}">Treatment Information</a>
     <a href="{% url 'contact' %}">Contact</a>
     <a href="{% url 'patient_information' %}">Patient Information</a>
+
     <a href="/admin/">Admin Login</a>
+
+    {% if user.is_authenticated %}
+        <form method="POST" action="{% url 'accounts:logout' %}" class="logout-form">
+            {% csrf_token %}
+            <button type="submit" class="logout-btn">Logout</button>
+        </form>
+    {% else %}
+        <a href="{% url 'accounts:login' %}">Patient Login</a>
+        <a href="{% url 'accounts:register' %}">Register</a>
+    {% endif %}
 </nav>
 
 <main>
@@ -92,7 +124,7 @@
 </main>
 
 <footer>
-    <p>© 2026 BCPerioConnect. All rights reserved.</p>
+    <p>© 2027 BCPerioConnect. All rights reserved.</p>
 </footer>
 
 </body>

@@ -1,0 +1,82 @@
+{% extends 'base.html' %}
+
+{% block title %}Patient Login - BC Perio Connect{% endblock %}
+
+{% block content %}
+
+<style>
+.login-section {
+    background: #f2f9fb;
+    padding: 60px 15px;
+}
+.login-box {
+    max-width: 450px;
+    margin: auto;
+    padding: 35px;
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 3px 15px rgba(0,0,0,.08);
+}
+.login-box h1 {
+    text-align: center;
+    color: #087e8b;
+    margin-bottom: 25px;
+}
+.login-box label {
+    display: block;
+    margin: 15px 0 7px;
+    font-weight: bold;
+}
+.login-box input {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 12px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+}
+.login-box button {
+    width: 100%;
+    padding: 13px;
+    margin-top: 22px;
+    border: 0;
+    border-radius: 6px;
+    background: #087e8b;
+    color: white;
+    font-size: 16px;
+    cursor: pointer;
+}
+.login-box button:hover {
+    background: #065d67;
+}
+</style>
+
+<section class="login-section">
+<div class="login-box">
+
+    <h1>Patient Login</h1>
+
+    {% for message in messages %}
+        <p style="color:green; text-align:center;">{{ message }}</p>
+    {% endfor %}
+
+    <form method="POST">
+        {% csrf_token %}
+
+        <label>Email Address</label>
+        <input type="email" name="email" required>
+
+        <label>Password</label>
+        <input type="password" name="password" required>
+
+        <button type="submit">Login</button>
+    </form>
+
+    <p style="text-align:center; margin-top:20px;">
+        Don't have an account?
+        <a href="{% url 'accounts:register' %}">Register Here</a>
+    </p>
+
+</div>
+</section>
+
+{% endblock %}
